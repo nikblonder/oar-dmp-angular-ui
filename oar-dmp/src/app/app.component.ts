@@ -6,6 +6,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { SubmitDmpService } from './shared/submit-dmp.service';
 import { FormChangedService } from './shared/form-changed.service';
 import { DMPConfiguration } from './shared/config.model';
+import { ResourcesPanelService } from './shared/resources-panel.service';
 
 @Component({
   selector: 'app-root',
@@ -38,7 +39,11 @@ export class AppComponent implements OnInit, OnDestroy {
     private form_buttons: SubmitDmpService,
     private formChangedService: FormChangedService,
     private dialog: MatDialog,
-    private configService: ConfigurationService
+    private configService: ConfigurationService,
+    // Open/closed state of the NIST resources panel, shared with
+    // ResourceOptionsComponent. Used by the Resources button (below 1280px)
+    // and by the row layout when the panel is collapsed to a tab.
+    public resourcesPanel: ResourcesPanelService
   ) { }
 
   ngOnInit(): void {
@@ -91,6 +96,20 @@ export class AppComponent implements OnInit, OnDestroy {
    */
   get disableDownloadBtns(): boolean {
     return !this.currentDmpId || this.hasUnsavedChanges;
+  }
+
+  /** Accessible name for the Resources button, including the number of suggestions. */
+  get resourcesButtonLabel(): string {
+    const n = this.resourcesPanel.suggestionCount();
+    return n ? `NIST resources, ${n} suggested` : 'NIST resources';
+  }
+
+  /**
+   * Opens or closes the NIST resources drawer (below 1280px). The clicked
+   * button is passed along so focus returns to it when the drawer closes.
+   */
+  toggleResources(event: Event): void {
+    this.resourcesPanel.toggleDrawer(event.currentTarget as HTMLElement | null);
   }
 
   /**

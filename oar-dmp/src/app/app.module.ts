@@ -22,11 +22,12 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatNativeDateModule } from '@angular/material/core';
-import { MatAutocompleteModule } from '@angular/material/autocomplete'; 
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { A11yModule } from '@angular/cdk/a11y'; // cdkTrapFocus for the NIST resources drawer
 
 
 import { DmpRoutingModule } from './dmp-routing/dmp-routing.module';
@@ -65,7 +66,7 @@ import { SecurityAndPrivacyComponent } from './form-components/security-and-priv
     BrowserModule,
     FormsModule,
     HttpClientModule,
-    AuthModule,  // enabled in production; MockAuthenticationService used in dev
+    // AuthModule,  // enabled in production; MockAuthenticationService used in dev
     ConfigModule,
     StaffDirModule,
     FrameModule,
@@ -86,7 +87,8 @@ import { SecurityAndPrivacyComponent } from './form-components/security-and-priv
     MatFormFieldModule,
     MatIconModule,
     MatTooltipModule,
-    
+    A11yModule,
+
     DmpRoutingModule,
     NistResourcesModule,
     GroupsModule
@@ -104,7 +106,7 @@ import { SecurityAndPrivacyComponent } from './form-components/security-and-priv
       },
       deps: [AuthenticationService]
     },
-    // { provide: AuthenticationService, useClass:MockAuthenticationService } // MockAuthenticationService used in dev. Comment out in production
+    { provide: AuthenticationService, useClass:MockAuthenticationService } // MockAuthenticationService used in dev. Comment out in production
   ],
 
   bootstrap: [AppComponent]

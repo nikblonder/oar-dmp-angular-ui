@@ -1,37 +1,142 @@
-<div class="sticky" id="resource_options">
-  <div id="resources-grid-container">
+<!--
+  NIST resources panel (DMP-redesign-plan.md, Phase 5).
+  The same content is shown three ways, driven by ResourcesPanelService:
+    - 1280px and wider, expanded:  a sticky card beside the form
+    - 1280px and wider, collapsed: a narrow tab (lightbulb + number of suggestions)
+    - narrower than 1280px:        a drawer from the right, opened by the
+                                   Resources button in the control bar.
+                                   Close, Escape or a click on the page closes it.
+  id="resource_options" stays on the panel: PageResizeService measures it.
+-->
 
-    <div class="span_box">
-      <div class="grid-item">
-        <div class="cell">
-          <div>
-            <table class="grid-table">
-              <tr><th><span class="header_span">NIST Resources</span></th></tr>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
+<!-- Scrim behind the open drawer: a click on the page closes the drawer. -->
+@if (panel.isDrawerMode() && panel.drawerOpen()) {
+  <div class="res-scrim" (click)="panel.closeDrawer()" aria-hidden="true"></div>
+}
 
-    <div class="grid-item" *ngFor="let category of availableResources">
-      <div class="cell">
-        <div>
-          <table class="grid-table">
-            <tr><th><span class="header_span">{{category["resource"]}}</span></th></tr>
-            <tr *ngFor="let row of category.options">
-              <td [ngClass]="{'selected':row.highlight | filter:
-                {
-                  'storageSelection':storageSelection,
-                  'softwareSelection':softwareSelection
-                }
-              }">
-                <a href='{{row.link}}' target="_blank" rel="noopener noreferrer">{{row.text}}</a>
-              </td>
-            </tr>
-          </table>
-        </div>
-      </div>
+<!-- Collapsed tab (wide screens only) -->
+@if (!panel.isDrawerMode() && panel.collapsed()) {
+  <button type="button" class="res-tab"
+          aria-controls="resource_options"
+          aria-expanded="false"
+          [attr.aria-label]="tabLabel"
+          matTooltip="NIST resources"
+          matTooltipPosition="left"
+          (click)="panel.expand()">
+    <mat-icon aria-hidden="true">lightbulb</mat-icon>
+    @if (suggestions.length) {
+      <span class="res-tab__count" aria-hidden="true">{{ suggestions.length }}</span>
+    }
+  </button>
+}
+
+<aside id="resource_options" class="res-panel"
+       [class.res-panel--drawer]="panel.isDrawerMode()"
+       [class.res-panel--open]="panel.isDrawerMode() && panel.drawerOpen()"
+       [hidden]="!panel.isDrawerMode() && panel.collapsed()"
+       [attr.role]="panel.isDrawerMode() ? 'dialog' : null"
+       [attr.aria-modal]="panel.isDrawerMode() && panel.drawerOpen() ? 'true' : null"
+       aria-labelledby="res-title"
+       [cdkTrapFocus]="panel.isDrawerMode() && panel.drawerOpen()">
+
+  <!-- Header -->
+  <div class="res-head">
+    <span class="res-head__icon"><mat-icon aria-hidden="true">lightbulb</mat-icon></span>
+    <div class="res-head__text">
+      <h2 id="res-title" class="res-head__title">NIST resources</h2>
+      <p class="res-head__sub">Services that can support this plan.</p>
     </div>
+    @if (panel.isDrawerMode()) {
+      <button #closeBtn mat-icon-button type="button" class="res-head__btn"
+              aria-label="Close NIST resources"
+              (click)="panel.closeDrawer()">
+        <mat-icon>close</mat-icon>
+      </button>
+    } @else {
+      <button mat-icon-button type="button" class="res-head__btn"
+              aria-label="Collapse NIST resources"
+              aria-controls="resource_options"
+              aria-expanded="true"
+              matTooltip="Collapse"
+              matTooltipPosition="left"
+              (click)="panel.collapse()">
+        <mat-icon>keyboard_double_arrow_right</mat-icon>
+      </button>
+    }
+  </div>
+
+  <div class="res-body">
+
+    <!-- Suggested for this plan -->
+    <section class="res-sugg" aria-labelledby="res-sugg-title">
+      <h3 id="res-sugg-title" class="res-sugg__title">
+        <mat-icon aria-hidden="true">auto_awesome</mat-icon>Suggested for this plan
+      </h3>
+
+      <!-- aria-live: announce the list changing after a selection elsewhere in the form -->
+      <div aria-live="polite">
+        @if (suggestions.length) {
+          <ul class="res-sugg__list">
+            @for (s of suggestions; track s.option.link) {
+              <li>
+                <a class="res-sugg__card" [href]="s.option.link" target="_blank" rel="noopener noreferrer">
+                  <span class="res-sugg__text">
+                    <span class="res-sugg__name">{{ s.option.text }}</span>
+                    <span class="res-sugg__cat">{{ s.category }}</span>
+                  </span>
+                  <mat-icon aria-hidden="true">open_in_new</mat-icon>
+                  <span class="res-vh">(opens in a new tab)</span>
+                </a>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="res-empty">
+            Pick data categories, a data size and how software will be used, and matching services show up here.
+          </p>
+        }
+      </div>
+    </section>
+
+    <!-- Browse all -->
+    <section class="res-all" aria-labelledby="res-all-title">
+      <h3 id="res-all-title" class="res-all__title">Browse all</h3>
+      <ul class="res-cats">
+        @for (category of categories; track category.resource; let i = $index) {
+          <li class="res-cat" [class.res-cat--open]="isOpen(category)">
+            <button type="button" class="res-cat__head"
+                    [attr.aria-expanded]="isOpen(category)"
+                    [attr.aria-controls]="'res-cat-' + i"
+                    (click)="toggleCategory(category)">
+              <span class="res-cat__icon"><mat-icon aria-hidden="true">{{ categoryIcon(category) }}</mat-icon></span>
+              <span class="res-cat__name">{{ category.resource }}</span>
+              @if (suggestedCountIn(category)) {
+                <span class="res-cat__dot" aria-hidden="true"></span>
+                <span class="res-vh">, {{ suggestedCountIn(category) }} suggested</span>
+              }
+              <span class="res-cat__count">
+                {{ optionsOf(category).length }}<span class="res-vh"> links</span>
+              </span>
+              <mat-icon class="res-cat__chev" aria-hidden="true">{{ isOpen(category) ? 'expand_less' : 'expand_more' }}</mat-icon>
+            </button>
+
+            <ul class="res-cat__items" [id]="'res-cat-' + i" [hidden]="!isOpen(category)">
+              @for (row of optionsOf(category); track $index) {
+                <li [class.res-item--on]="isSuggested(row)">
+                  <a class="res-item__link" [href]="row.link" target="_blank" rel="noopener noreferrer">
+                    {{ row.text }}<mat-icon aria-hidden="true">open_in_new</mat-icon>
+                    <span class="res-vh">(opens in a new tab)</span>
+                  </a>
+                  @if (isSuggested(row)) {
+                    <span class="res-tag">Suggested</span>
+                  }
+                </li>
+              }
+            </ul>
+          </li>
+        }
+      </ul>
+    </section>
 
   </div>
-</div>
+</aside>

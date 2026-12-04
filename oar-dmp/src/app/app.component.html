@@ -3,7 +3,7 @@
 </div>
 
 <div *ngIf="creds && readyDisplay" class="mat-typography">
-    <div class="dmp-col-7 dmp_control_bar"> 
+    <div class="dmp-col-7 dmp_control_bar">
                 <div class="dmpHelp">
                     <div class="dmpHelpButton">
                         <span >
@@ -11,8 +11,28 @@
                         </span>
                     </div>
                 </div>
-                
+
                 <div class="grid_buttons" style="padding-top: 3px;">
+                    <!--
+                      Resources: opens the NIST resources drawer. Shown only below
+                      1280px (see .dmp_resources_group in app.component.scss), where
+                      the panel is a drawer instead of a column beside the form.
+                      Phase 2 moves this button into the new page header.
+                    -->
+                    <div class="dmp_resources_group">
+                        <button mat-button type="button" class="btn_draft dmp_resources_btn"
+                                id="btnResources"
+                                aria-controls="resource_options"
+                                [attr.aria-expanded]="resourcesPanel.drawerOpen()"
+                                [attr.aria-label]="resourcesButtonLabel"
+                                (click)="toggleResources($event)">
+                            <mat-icon>lightbulb</mat-icon> Resources
+                            <span class="dmp_resources_count" *ngIf="resourcesPanel.suggestionCount()" aria-hidden="true">
+                                {{ resourcesPanel.suggestionCount() }}
+                            </span>
+                        </button>
+                    </div>
+
                     <div>
                         <button mat-button type="button" id="btnSave"
                                 [ngClass]="hasUnsavedChanges ? 'btn_update' : 'btn_draft'"
@@ -78,20 +98,25 @@
                     </div>
                 </div>
             </div>
-    <div class="dmp-frm-row">
+    <!--
+      res-collapsed: the NIST resources panel is folded to a tab (wide screens
+      only), so the form column takes the freed width. See app.component.scss.
+    -->
+    <div class="dmp-frm-row"
+         [class.res-collapsed]="resourcesPanel.collapsed() && !resourcesPanel.isDrawerMode()">
         <div class="dmp-col-7">
-            
-            
+
+
             <div id="dmp_panel">
                 <div class="dmp_header" >Data Management Plan</div>
-                
+
                 <router-outlet></router-outlet>
             </div>
         </div>
         <div class="dmp-col-5">
-            
+
             <app-resource-options></app-resource-options>
-            
+
         </div>
     </div>
 </div>

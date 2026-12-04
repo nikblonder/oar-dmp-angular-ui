@@ -7,6 +7,7 @@ import { AppComponent } from './app.component';
 import { AuthenticationService, StaffDirectoryService, ConfigurationService } from 'oarng';
 import { SubmitDmpService, DmpButtonAction } from './shared/submit-dmp.service';
 import { FormChangedService } from './shared/form-changed.service';
+import { ResourcesPanelService } from './shared/resources-panel.service';
 
 describe('AppComponent', () => {
   let fixture: ComponentFixture<AppComponent>;
@@ -358,6 +359,68 @@ describe('AppComponent', () => {
 
       currentDmpIdSubject.next('dmp-after-destroy');
       expect(component.currentDmpId).toBeNull();
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // Resources button — opens the NIST resources drawer below 1280px
+  // (DMP-redesign-plan.md, Phase 5). Uses the real ResourcesPanelService.
+  // -------------------------------------------------------------------------
+  describe('Resources button', () => {
+    let panel: ResourcesPanelService;
+
+    beforeEach(() => {
+      panel = TestBed.inject(ResourcesPanelService);
+      panel.drawerOpen.set(false);
+      panel.suggestionCount.set(0);
+    });
+
+    it('opens the drawer, then closes it and returns focus to the button', () => {
+      const button = document.createElement('button');
+      document.body.appendChild(button);
+      const focusSpy = jest.spyOn(button, 'focus');
+
+      component.toggleResources({ currentTarget: button } as unknown as Event);
+      expect(panel.drawerOpen()).toBe(true);
+
+      component.toggleResources({ currentTarget: button } as unknown as Event);
+      expect(panel.drawerOpen()).toBe(false);
+      expect(focusSpy).toHaveBeenCalled();
+
+      button.remove();
+    });
+
+    it('includes the number of suggestions in its accessible name', () => {
+      expect(component.resourcesButtonLabel).toBe('NIST resources');
+
+      panel.suggestionCount.set(3);
+      expect(component.resourcesButtonLabel).toBe('NIST resources, 3 suggested');
+    });
+
+    it('renders with aria-expanded following the drawer state', () => {
+      fixture.detectChanges(); // authenticated -> control bar rendered
+      const button: HTMLButtonElement = fixture.nativeElement.querySelector('#btnResources');
+      expect(button.getAttribute('aria-expanded')).toBe('false');
+
+      panel.openDrawer();
+      fixture.detectChanges();
+      expect(button.getAttribute('aria-expanded')).toBe('true');
+    });
+
+    it('marks the row as collapsed only on wide screens', () => {
+      fixture.detectChanges();
+      const row: HTMLElement = fixture.nativeElement.querySelector('.dmp-frm-row');
+
+      panel.isDrawerMode.set(false);
+      panel.collapse();
+      fixture.detectChanges();
+      expect(row.classList).toContain('res-collapsed');
+
+      panel.isDrawerMode.set(true);
+      fixture.detectChanges();
+      expect(row.classList).not.toContain('res-collapsed');
+
+      panel.expand();
     });
   });
 });

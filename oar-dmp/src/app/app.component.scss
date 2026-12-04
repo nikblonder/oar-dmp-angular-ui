@@ -14,7 +14,7 @@ $header_height: 50px;
   font-size:x-large;
   font-weight:bolder;
   // width: 600px;
-  
+
 }
 
 #myHeader{
@@ -54,12 +54,12 @@ $header_height: 50px;
   // width:100%;
   z-index:2;
   border-bottom: groove #000000;
-  
+
 }
 
 .grid_buttons {
   div {float:left;}
-  position: relative;  
+  position: relative;
   // padding-right: 10px;
   height: 45px;
   background-color: #ffffff;
@@ -71,7 +71,7 @@ $header_height: 50px;
   // padding-top: 3px;
 
   position: relative;
-  
+
 }
 
 .dmpExportSelect select{
@@ -111,23 +111,23 @@ $header_height: 50px;
 }
 
 .dmpHelp{
-  padding-left: 15px; 
-  padding-top: 3px; 
+  padding-left: 15px;
+  padding-top: 3px;
   float: left;
 
   .dmpHelpButton{
-    padding: 7px 5px; 
-    border: 1px solid; 
-    border-color: black; 
+    padding: 7px 5px;
+    border: 1px solid;
+    border-color: black;
     border-radius: 3px;
     background-color: rgb(236, 234, 231);
 
     span{
-      font-size: larger; 
+      font-size: larger;
       font-weight: 500;
 
       a {
-        text-decoration: none; 
+        text-decoration: none;
         color: black;
       }
     }
@@ -193,4 +193,74 @@ $header_height: 50px;
 
 .dmp_download_btn:disabled mat-icon {
   color: inherit;
+}
+
+// ==========================================================================
+// NIST resources panel layout (DMP-redesign-plan.md, Phase 5)
+// ==========================================================================
+// Phase 2 replaces this float/column layout with the editor grid; until
+// then these rules adapt the existing dmp-col-7 / dmp-col-5 row.
+
+// Flex instead of floats (floats are ignored on flex items) so the right
+// column stretches to the full height of the form column. That lets
+// ResourceOptionsComponent stick with position: sticky while the form
+// scrolls, instead of the old position: fixed (div.sticky in styles.scss),
+// which could overlap the footer. The dmp-col-* widths still apply, and
+// below 1280px both columns are 100% wide, so flex-wrap stacks them.
+.dmp-frm-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+// Panel collapsed to a tab: the resources column shrinks to the tab's width
+// and the form column takes the rest. Wide screens only; below 1280px the
+// panel is a drawer and takes no room in the row.
+@media only screen and (min-width: 1280px) {
+  .dmp-frm-row.res-collapsed {
+    > .dmp-col-7 { width: calc(100% - 80px); }
+    > .dmp-col-5 { width: 80px; }
+  }
+}
+
+// Resources button in the control bar: only below 1280px, where it opens
+// the drawer. On wide screens the panel is always on the page.
+.dmp_resources_group {
+  float: left;
+  padding-right: 4px;
+}
+
+@media only screen and (min-width: 1280px) {
+  .dmp_resources_group {
+    display: none;
+  }
+}
+
+.dmp_resources_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  mat-icon {
+    font-size: 18px;
+    height: 18px;
+    width: 18px;
+    line-height: 18px;
+    color: #1976D2;
+  }
+}
+
+.dmp_resources_count {
+  display: inline-block;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #1976D2;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
 }

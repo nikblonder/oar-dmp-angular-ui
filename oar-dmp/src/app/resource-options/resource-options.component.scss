@@ -1,93 +1,327 @@
-$header_height: 50px;
+// ==========================================================================
+// NIST resources panel (DMP-redesign-plan.md, Phase 5)
+// ==========================================================================
+// Colors, radii and spacing come from the OAR Design Kit tokens (--oar-*).
+// Those tokens arrive with Phase 1 (src/styles/_oar-tokens.scss); until then
+// every var() below falls back to the kit's Blue / light value, so the panel
+// looks right before and after Phase 1 without changes here.
 
-.header_span{
+:host {
+  --res-pad: 20px;
+  --res-primary:      var(--oar-primary, #1976D2);
+  --res-primary-tint: var(--oar-primary-tint, #EEF5FC);
+  --res-on-tint:      var(--oar-on-primary-tint, #1565C0);
+  --res-on-primary:   var(--oar-on-primary, #FFFFFF);
+  --res-brand-ink:    var(--oar-brand-ink, #102C57);
+  --res-surface:      var(--oar-surface, #FFFFFF);
+  --res-subtle:       var(--oar-surface-subtle, #FAFAFA);
+  --res-border:       var(--oar-border, #E0E0E0);
+  --res-divider:      var(--oar-divider, #EEEEEE);
+  --res-text:         var(--oar-text, #212121);
+  --res-text-2:       var(--oar-text-secondary, #424242);
+  --res-muted:        var(--oar-text-muted, #616161);
+  --res-r-md:         var(--oar-radius-md, 8px);
+  --res-r-lg:         var(--oar-radius-lg, 12px);
+
+  // Distance from the top of the window when the panel sticks: the fixed site
+  // header (50px, see $header_height in app.component.scss) plus a gap.
+  // Phase 2 (sticky page header) should set --dmp-sticky-top on a parent.
+  --res-top: var(--dmp-sticky-top, 62px);
+
   display: block;
-  font-size: 20px;
-  text-align: center;
-  // background-color: aqua;
-  // background-color: rgb(162, 171, 168);
-  
+  position: sticky;
+  top: var(--res-top);
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  color: var(--res-text);
 }
 
-#resources-grid-container {      
-  display: grid;
-  // define two columns of 330px each
-  // grid-template-columns:repeat(2, 290px);
-  background-color: #1a7bbc;;
-  padding: 5px;
-  border-radius: 8px;
+ul { list-style: none; margin: 0; padding: 0; }
+h2, h3, p { margin: 0; }
+
+// Visually hidden text for screen readers (independent of the Material
+// theme's .cdk-visually-hidden, which Phase 1 may replace).
+.res-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
-.grid-item {
-  background-color: #fff;
-  border: 1px solid #00000053;
-  padding: 5px;
-  font-size: 15px;
+
+mat-icon { flex: none; }
+
+// --- Panel card ------------------------------------------------------------
+
+.res-panel {
+  display: flex;
+  flex-direction: column;
+  // Scroll inside the panel rather than letting it run past the window.
+  max-height: calc(100vh - var(--res-top) - 16px);
+  overflow-y: auto;
+  background: var(--res-surface);
+  border: 1px solid var(--res-border);
+  border-radius: var(--res-r-lg);
+  box-shadow: var(--oar-shadow-1, 0 1px 3px rgba(0, 0, 0, .1), 0 1px 2px rgba(0, 0, 0, .06));
+}
+// display:flex above would otherwise override the [hidden] attribute.
+.res-panel[hidden] { display: none; }
+
+.res-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: var(--res-pad) var(--res-pad) 16px;
+}
+.res-head__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--res-r-md);
+  background: var(--res-primary-tint);
+  color: var(--res-primary);
+  mat-icon { font-size: 20px; width: 20px; height: 20px; }
+}
+.res-head__text { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.res-head__title { font: 600 16px/24px Roboto, sans-serif; color: var(--res-brand-ink); }
+.res-head__sub { font: 400 13px/18px Roboto, sans-serif; color: var(--res-muted); }
+.res-head__btn { align-self: flex-start; margin: -6px -8px 0 auto; color: var(--res-muted); }
+
+// --- Suggested for this plan -----------------------------------------------
+
+.res-sugg {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 var(--res-pad) var(--res-pad);
+  padding: 16px;
+  border-radius: var(--res-r-md);
+  background: var(--res-primary-tint);
+  border: 1px solid rgba(25, 118, 210, .18);
+}
+.res-sugg__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font: 600 13px/18px Roboto, sans-serif;
+  color: var(--res-on-tint);
+  mat-icon { font-size: 16px; width: 16px; height: 16px; }
+}
+.res-sugg__list { display: flex; flex-direction: column; gap: 8px; }
+.res-sugg__card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--res-r-md);
+  background: var(--res-surface);
+  box-shadow: var(--oar-shadow-1, 0 1px 3px rgba(0, 0, 0, .1), 0 1px 2px rgba(0, 0, 0, .06));
+  color: var(--res-text);
+  text-decoration: none;
+  transition: box-shadow .15s ease;
+  > mat-icon { margin-left: auto; font-size: 16px; width: 16px; height: 16px; color: var(--res-primary); }
+  &:hover { box-shadow: var(--oar-shadow-2, 0 4px 12px rgba(0, 0, 0, .1)); }
+  &:hover .res-sugg__name { text-decoration: underline; }
+}
+.res-sugg__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.res-sugg__name { font: 500 14px/20px Roboto, sans-serif; overflow-wrap: anywhere; }
+.res-sugg__cat { font: 400 13px/18px Roboto, sans-serif; color: var(--res-muted); }
+.res-empty { font: 400 13px/18px Roboto, sans-serif; color: var(--res-text-2); }
+
+// --- Browse all --------------------------------------------------------------
+
+.res-all { border-top: 1px solid var(--res-divider); }
+.res-all__title {
+  padding: 16px var(--res-pad) 8px;
+  font: 600 12px/16px Roboto, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--res-muted);
+}
+.res-cat + .res-cat { border-top: 1px solid var(--res-divider); }
+.res-cat--open { background: var(--res-subtle); }
+
+.res-cat__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px var(--res-pad);
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
   text-align: left;
-  border-radius: 3px;
-  /* unvisited link */
-  a:link {
-    color: #1E4187;
+  cursor: pointer;
+  &:hover { background: var(--res-subtle); }
+}
+.res-cat__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--res-r-md);
+  background: var(--res-subtle);
+  border: 1px solid var(--res-border);
+  color: var(--res-brand-ink);
+  mat-icon { font-size: 18px; width: 18px; height: 18px; }
+}
+.res-cat--open .res-cat__icon { background: var(--res-primary-tint); border-color: transparent; color: var(--res-primary); }
+.res-cat__name { flex: 1 1 auto; min-width: 0; font: 500 14px/20px Roboto, sans-serif; }
+.res-cat__dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--res-primary); }
+.res-cat__count {
+  flex: none;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--res-surface);
+  border: 1px solid var(--res-border);
+  font: 500 11px/18px Roboto, sans-serif;
+  text-align: center;
+  color: var(--res-text-2);
+}
+.res-cat__chev { color: var(--res-muted); }
+
+.res-cat__items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  // Indent the links under the category name (icon 32px + gap 12px).
+  padding: 0 var(--res-pad) 12px calc(var(--res-pad) + 44px);
+  > li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 -12px;
+    padding: 8px 12px;
+    border-radius: var(--res-r-md);
   }
+}
+.res-cat__items[hidden] { display: none; }
 
-  /* visited link */
-  a:visited {
-    color:  #1E4187;
+.res-item__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font: 400 14px/20px Roboto, sans-serif;
+  color: var(--res-text);
+  text-decoration: none;
+  mat-icon { font-size: 14px; width: 14px; height: 14px; color: var(--res-muted); }
+  &:hover { text-decoration: underline; }
+}
+// Suggested link: tint + tag + weight, so the cue doesn't rely on color alone.
+.res-item--on {
+  background: var(--res-primary-tint);
+  transition: background-color .3s ease;
+  .res-item__link { font-weight: 500; }
+}
+.res-tag {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--res-surface);
+  font: 600 11px/1 Roboto, sans-serif;
+  color: var(--res-on-tint);
+}
+
+// --- Focus -------------------------------------------------------------------
+
+a:focus-visible,
+.res-cat__head:focus-visible,
+.res-tab:focus-visible {
+  outline: 2px solid var(--res-primary);
+  outline-offset: 2px;
+}
+
+// --- Collapsed tab (wide screens) ---------------------------------------------
+
+.res-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 54px;
+  padding: 0;
+  border: 1px solid var(--res-border);
+  border-radius: var(--res-r-lg);
+  background: var(--res-surface);
+  box-shadow: var(--oar-shadow-1, 0 1px 3px rgba(0, 0, 0, .1), 0 1px 2px rgba(0, 0, 0, .06));
+  color: var(--res-primary);
+  cursor: pointer;
+  &:hover { background: var(--res-primary-tint); }
+  mat-icon { font-size: 24px; width: 24px; height: 24px; }
+}
+.res-tab__count {
+  position: absolute;
+  top: 7px;
+  left: calc(50% + 6px);
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  border: 2px solid var(--oar-bg, #EEEEEE);
+  background: var(--res-primary);
+  color: var(--res-on-primary);
+  font: 600 11px/16px Roboto, sans-serif;
+  text-align: center;
+}
+
+// --- Drawer (below 1280px) ------------------------------------------------------
+
+.res-panel--drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1001;   // above the fixed site header (#myHeader, z-index 100)
+  width: min(400px, 92vw);
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: var(--oar-shadow-3, 0 12px 32px rgba(0, 0, 0, .16));
+  // Closed: off-screen and hidden from keyboard and screen readers.
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 200ms ease, visibility 0s 200ms;
+}
+.res-panel--drawer.res-panel--open {
+  transform: none;
+  visibility: visible;
+  transition: transform 200ms ease;
+}
+// position: sticky on :host creates a stacking context, which would cap the
+// drawer's z-index at the host's level and put it UNDER the fixed site
+// header (#myHeader, z-index 100). In drawer mode the host has nothing to
+// stick anyway (the drawer is position: fixed), so make it static there.
+// Keep this width in step with RESOURCES_DRAWER_QUERY in resources-panel.service.ts.
+@media (max-width: 1279.98px) {
+  :host {
+    position: static;
   }
-
-  /* mouse over link */
-  a:hover {
-    color: #5A3F64;
-  }
-
-  /* selected link */
-  a:active {
-    color: #661A64;
-  } 
-
-}
-.span_box{
-  grid-column-start: 1;
-  grid-column-end: 3;
 }
 
-.cell {
-  vertical-align: middle;
-  display: table-cell;
+.res-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--oar-scrim, rgba(0, 0, 0, .32));
 }
 
-.grid-table {
-  td {
-    // Reserve the same 4px on every cell (transparent by default) so
-    // toggling .selected's border-left doesn't shift text horizontally.
-    border-left: 4px solid transparent;
-  }
-}
-
-// Highlight for resource rows relevant to the user's current Technical
-// Requirements selections. Previously a near-invisible grey
-// (#F1F1F2 on a white background, ~4% lightness difference); this uses a
-// blue tint consistent with the app's brand color (#1A52BC, used in the
-// header and autoupdate-notice elsewhere), a left accent bar, and bolder
-// text so the highlight doesn't rely on color perception alone.
-// The transition animates the change in on select/deselect, drawing the
-// eye to what just became relevant right after the user makes a choice
-// elsewhere in the form.
-.selected{
-  background-color: #e3ecfb;
-  border-left-color: #1A52BC;
-  font-weight: 600;
-  transition: background-color 0.3s ease, border-left-color 0.3s ease;
-}
-
-div {
-  .grid-table{
-    table-layout: fixed;
-    width: 100%;
-    border-collapse: collapse;
-  }  
-}
-
-.sticky{
-  top: $header_height;
-  
+@media (prefers-reduced-motion: reduce) {
+  .res-panel--drawer,
+  .res-sugg__card,
+  .res-item--on { transition: none; }
 }
