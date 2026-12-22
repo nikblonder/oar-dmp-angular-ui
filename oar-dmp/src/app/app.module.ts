@@ -3,6 +3,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms'; // <-- NgMode
 import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule } from '@angular/common/http'
 
+import { PageHeaderComponent } from './page-header/page-header.component';
 import { AppComponent } from './app.component';
 import { BasicInfoComponent } from './form-components/basic-info/basic-info.component';
 import { PersonnelComponent } from './form-components/personnel/personnel.component';
@@ -27,6 +28,7 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatMenuModule } from '@angular/material/menu';
 import { A11yModule } from '@angular/cdk/a11y'; // cdkTrapFocus for the NIST resources drawer
 
 
@@ -48,6 +50,7 @@ import { SecurityAndPrivacyComponent } from './form-components/security-and-priv
 @NgModule({
   declarations: [
     AppComponent,
+    PageHeaderComponent,
     BasicInfoComponent,
     PersonnelComponent,
     KeywordsComponent,
@@ -87,6 +90,7 @@ import { SecurityAndPrivacyComponent } from './form-components/security-and-priv
     MatFormFieldModule,
     MatIconModule,
     MatTooltipModule,
+    MatMenuModule,
     A11yModule,
 
     DmpRoutingModule,

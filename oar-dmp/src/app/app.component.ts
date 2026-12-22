@@ -1,11 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subject, takeUntil } from 'rxjs';
-import { Credentials, AuthenticationService, StaffDirectoryService, ConfigurationService,
-  PermissionManagerDialogComponent } from 'oarng';
-import { MatDialog } from '@angular/material/dialog';
-import { SubmitDmpService } from './shared/submit-dmp.service';
-import { FormChangedService } from './shared/form-changed.service';
-import { DMPConfiguration } from './shared/config.model';
+import { Credentials, AuthenticationService, StaffDirectoryService } from 'oarng';
 import { ResourcesPanelService } from './shared/resources-panel.service';
 
 @Component({
@@ -27,22 +22,13 @@ export class AppComponent implements OnInit, OnDestroy {
   titleLn1: string = "MIDAS";
   titleLn2: string = "DATA MANAGEMENT";
 
-  disableSaveBtn: boolean = false;
-  hasUnsavedChanges: boolean = false;
-  currentDmpId: string | null = null;
-
   private destroy$ = new Subject<void>();
 
   constructor(
     public authService: AuthenticationService,
     private sdsvc: StaffDirectoryService,
-    private form_buttons: SubmitDmpService,
-    private formChangedService: FormChangedService,
-    private dialog: MatDialog,
-    private configService: ConfigurationService,
     // Open/closed state of the NIST resources panel, shared with
-    // ResourceOptionsComponent. Used by the Resources button (below 1280px)
-    // and by the row layout when the panel is collapsed to a tab.
+    // ResourceOptionsComponent. Used by the row layout when the panel is collapsed to a tab.
     public resourcesPanel: ResourcesPanelService
   ) { }
 
@@ -75,80 +61,10 @@ export class AppComponent implements OnInit, OnDestroy {
           }
         }
       });
-
-    this.saveButtonSubscribe();
-
-    this.formChangedService.currentDmpId$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe(id => { this.currentDmpId = id; });
   }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
-  }
-
-  /**
-   * Download buttons are disabled until the record has been saved at least
-   * once (currentDmpId set) AND there are no unsaved edits since. This
-   * replaces the old alert-after-click validation in dmp-form's
-   * handleDownloadRequest with an upfront, visible disabled state.
-   */
-  get disableDownloadBtns(): boolean {
-    return !this.currentDmpId || this.hasUnsavedChanges;
-  }
-
-  /** Accessible name for the Resources button, including the number of suggestions. */
-  get resourcesButtonLabel(): string {
-    const n = this.resourcesPanel.suggestionCount();
-    return n ? `NIST resources, ${n} suggested` : 'NIST resources';
-  }
-
-  /**
-   * Opens or closes the NIST resources drawer (below 1280px). The clicked
-   * button is passed along so focus returns to it when the drawer closes.
-   */
-  toggleResources(event: Event): void {
-    this.resourcesPanel.toggleDrawer(event.currentTarget as HTMLElement | null);
-  }
-
-  /**
-   * Dispatches the selected action to the DMP form component. `format` is
-   * only relevant for 'Download' — each format button passes its own format
-   * directly, so there's no separate "select a format" step.
-   */
-  dmpButtonClick(action: string, format?: string): void {
-    const payload = { action, format };
-    this.form_buttons.setButtonMessage(payload);
-    this.form_buttons.buttonSubject$.next(payload);
-  }
-
-  openShareDialog(): void {
-    if (!this.currentDmpId) return;
-    this.dialog.open(PermissionManagerDialogComponent, {
-      data: {
-        record: {
-          id: this.currentDmpId,
-          apiBase: this.configService.getConfig<DMPConfiguration>().PDRDMP
-        },
-        title: 'Share my record'
-      },
-      maxWidth: '95vw'
-    });
-  }
-
-  // Subscribe to form-change state. Called once from ngOnInit; teardown via destroy$.
-  saveButtonSubscribe(): void {
-    this.formChangedService.disableSaveBtn$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (message) => { this.disableSaveBtn = message; }
-      });
-
-    this.formChangedService.hasUnsavedChanges$
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (unsaved) => { this.hasUnsavedChanges = unsaved; }
-      });
   }
 }

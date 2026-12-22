@@ -1,0 +1,80 @@
+<header class="ph">
+  <div class="ph__id">
+    <div class="ph__over">
+      <mat-icon aria-hidden="true">assignment</mat-icon>
+      <span>Data management plan</span>
+    </div>
+    <h1 class="ph__title">{{ title.trim() || 'Untitled plan' }}</h1>
+  </div>
+
+  <div class="ph__actions">
+    <!--
+      Resources: opens the NIST resources drawer. Shown only below
+      1280px (see the SCSS), where the panel is a drawer instead of a
+      column beside the form.
+    -->
+    <button type="button" class="ph__btn ph__resources" id="btnResources"
+            aria-controls="resource_options"
+            [attr.aria-expanded]="resourcesPanel.drawerOpen()"
+            [attr.aria-label]="resourcesButtonLabel"
+            (click)="toggleResources($event)">
+      <mat-icon aria-hidden="true">lightbulb</mat-icon>
+      <span class="ph__label">Resources</span>
+      <span class="ph__count" *ngIf="resourcesPanel.suggestionCount()" aria-hidden="true">
+        {{ resourcesPanel.suggestionCount() }}
+      </span>
+    </button>
+
+    <!--
+      The button is wrapped in a span carrying the matTooltip.
+      matTooltip does not fire on a native disabled button (disabled
+      elements don't dispatch mouseenter in most browsers), so the
+      tooltip trigger must live on a non-disabled wrapper instead.
+    -->
+    <span class="ph__tooltip-wrap"
+          [matTooltip]="disableDownloadBtns ? 'Save your DMP before downloading' : ''"
+          matTooltipPosition="below">
+      <button type="button" class="ph__btn" id="btnExport"
+              aria-label="Export plan"
+              [matMenuTriggerFor]="exportMenu"
+              [disabled]="disableDownloadBtns">
+        <mat-icon aria-hidden="true">download</mat-icon>
+        <span class="ph__label">Export</span>
+        <mat-icon aria-hidden="true">expand_more</mat-icon>
+      </button>
+    </span>
+    <mat-menu #exportMenu="matMenu" xPosition="before">
+      <button mat-menu-item type="button" id="btnDownloadPdf" (click)="dmpButtonClick('Download', 'PDF')">
+        <mat-icon>picture_as_pdf</mat-icon><span>PDF document</span>
+      </button>
+      <button mat-menu-item type="button" id="btnDownloadMarkdown" (click)="dmpButtonClick('Download', 'Markdown')">
+        <mat-icon>article</mat-icon><span>Markdown</span>
+      </button>
+      <button mat-menu-item type="button" id="btnDownloadJson" (click)="dmpButtonClick('Download', 'JSON')">
+        <mat-icon>data_object</mat-icon><span>JSON data</span>
+      </button>
+    </mat-menu>
+
+    <!-- Share is not in the wireframe (open question D4); kept so the feature isn't lost. -->
+    <button type="button" class="ph__btn" id="btnShare" *ngIf="currentDmpId"
+            aria-label="Share this record with other users"
+            (click)="openShareDialog()">
+      <mat-icon aria-hidden="true">share</mat-icon>
+      <span class="ph__label">Share</span>
+    </button>
+
+    <button type="button" class="ph__btn ph__btn--filled" id="btnSave"
+            (click)="dmpButtonClick('Save')"
+            [disabled]="disableSaveBtn">
+      <mat-icon aria-hidden="true">save</mat-icon>
+      <span>Save</span>
+    </button>
+
+    <span class="ph__sep" aria-hidden="true"></span>
+
+    <a class="ph__help" [href]="userGuideUrl" target="_blank" rel="noopener noreferrer"
+       aria-label="User guide" matTooltip="User guide">
+      <mat-icon aria-hidden="true">help_outline</mat-icon>
+    </a>
+  </div>
+</header>

@@ -1,0 +1,202 @@
+// Page header of the plan editor, after .wf-bar--brand in the wireframe.
+// var(--oar-*, fallback): works before the Phase 1 tokens exist and picks
+// them up afterwards.
+
+// Sticks under the fixed oarng site header (50px, see SITE_HEADER_HEIGHT in the
+// component). The margin keeps it clear of that header before any scrolling.
+:host {
+  --site-header-h: 50px;
+
+  display: block;
+  position: sticky;
+  top: var(--site-header-h);
+  margin-top: var(--site-header-h);
+  z-index: 90; // above the form, below the site header (100) and the resources drawer
+}
+
+.ph {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 8px 24px;
+  background: var(--oar-brand, #102C57);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .25);
+  font-family: var(--oar-font, Roboto, "Helvetica Neue", sans-serif);
+}
+
+mat-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  font-size: 18px;
+  line-height: 18px;
+}
+
+.ph__id {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.ph__over {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--oar-brand-glow, #9CC7FF);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.ph__title {
+  margin: 4px 0 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  // At most two lines, so a long title can't take over the screen.
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: inherit;
+  font: 600 22px/30px var(--oar-font, Roboto, "Helvetica Neue", sans-serif);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.ph__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.ph__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, .45);
+  border-radius: var(--oar-radius-xs, 4px);
+  background: rgba(255, 255, 255, .06);
+  color: #fff;
+  font: 500 14px/1 var(--oar-font, Roboto, "Helvetica Neue", sans-serif);
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover:not(:disabled),
+  &[aria-expanded="true"] {
+    background: rgba(255, 255, 255, .16);
+  }
+
+  &:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+}
+
+.ph__btn--filled {
+  padding-inline: 20px;
+  border-color: #fff;
+  background: #fff;
+  color: var(--oar-brand, #102C57);
+  font-weight: 600;
+
+  &:hover:not(:disabled) {
+    background: #E3EDFB;
+  }
+}
+
+.ph__tooltip-wrap {
+  display: inline-block;
+}
+
+.ph__count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--oar-brand, #102C57);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+}
+
+.ph__sep {
+  align-self: stretch;
+  width: 1px;
+  background: rgba(255, 255, 255, .3);
+}
+
+.ph__help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, .78);
+
+  &:hover {
+    background: rgba(255, 255, 255, .12);
+    color: #fff;
+  }
+
+  mat-icon {
+    width: 22px;
+    height: 22px;
+    font-size: 22px;
+    line-height: 22px;
+  }
+}
+
+.ph__btn:focus-visible,
+.ph__help:focus-visible {
+  outline: 2px solid var(--oar-brand-glow, #9CC7FF);
+  outline-offset: 2px;
+}
+
+// Resources: only below 1280px, where it opens the drawer. On wide screens
+// the panel is always on the page.
+@media only screen and (min-width: 1280px) {
+  .ph__resources {
+    display: none;
+  }
+}
+
+// Narrow screens: title on its own row, Resources, Export and Share show icons only.
+@media only screen and (max-width: 719.98px) {
+  .ph {
+    padding: 8px 12px;
+  }
+
+  .ph__id,
+  .ph__actions {
+    flex-basis: 100%;
+  }
+
+  .ph__title {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .ph__actions {
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .ph__btn {
+    padding: 0 10px;
+  }
+
+  .ph__label {
+    display: none;
+  }
+}

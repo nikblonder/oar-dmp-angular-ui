@@ -200,6 +200,7 @@ export class DmpFormComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.formChanged.currentDmpId$.next(null);
+    this.formChanged.title$.next('');
     this.destroy$.next();
     this.destroy$.complete();
   }
@@ -243,6 +244,7 @@ export class DmpFormComponent implements OnInit, OnDestroy {
           this.canDelete = false;
 
           this.loadedSnapshot = _.cloneDeep(dmpData);
+          this.publishTitle();
           this.disableSaveButton();
         },
         error: (error) => this.handleLoadError(error),
@@ -304,6 +306,7 @@ export class DmpFormComponent implements OnInit, OnDestroy {
 
         // Baseline now has the SAME shape the forms will produce.
         this.loadedSnapshot = _.cloneDeep(shaped);
+        this.publishTitle();
 
         this.canWrite = writePerm;
         this.isAdmin = adminPerm;
@@ -347,12 +350,18 @@ export class DmpFormComponent implements OnInit, OnDestroy {
     if (!this.dmp) throw new Error("Missing DMP in patch");
 
     this.dmp = { ...this.dmp, ...patch };
+    this.publishTitle();
 
     this.refreshSaveButtonState();
 
     if (this.canWrite) {
       this.autoSaveSubscribe();
     }
+  }
+
+  /** Sends the current plan title to the page header. */
+  private publishTitle(): void {
+    this.formChanged.title$.next(this.dmp?.title ?? '');
   }
 
   /**

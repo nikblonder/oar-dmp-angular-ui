@@ -97,6 +97,10 @@ div{
 
 
 html, body { height: 100%; }
+// Keeps a focused form field from hiding under the two sticky headers.
+// --dmp-sticky-top is set by PageHeaderComponent. (scroll-padding-top on <html>
+// would also make the page jump when a page header button gets focus.)
+#dmp_panel :is(input, select, textarea, button) { scroll-margin-top: var(--dmp-sticky-top, 130px); }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
 .dmp-frm-row {

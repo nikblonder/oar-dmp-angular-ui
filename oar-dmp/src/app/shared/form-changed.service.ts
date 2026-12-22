@@ -19,4 +19,7 @@ export class FormChangedService {
 
   /** The ID of the DMP currently open in the editor; null when on /new or no record loaded. */
   currentDmpId$ = new BehaviorSubject<string | null>(null);
+
+  /** Title of the plan open in the editor, shown in the page header; '' when there is none. */
+  title$ = new BehaviorSubject<string>('');
 }

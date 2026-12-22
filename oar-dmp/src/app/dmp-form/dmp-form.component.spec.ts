@@ -78,7 +78,8 @@ describe('DmpFormComponent', () => {
     formChangedServiceMock = {
       disableSaveBtn$: { next: jest.fn() },
       hasUnsavedChanges$: { next: jest.fn() },
-      currentDmpId$: { next: jest.fn() }
+      currentDmpId$: { next: jest.fn() },
+      title$: { next: jest.fn() }
     };
 
     peopleUpdatesMock = {
@@ -569,6 +570,19 @@ describe('DmpFormComponent', () => {
       component.ngOnDestroy();
       expect(nextSpy).toHaveBeenCalled();
       expect(completeSpy).toHaveBeenCalled();
+    });
+  });
+
+  describe('title$ propagation', () => {
+    it('should push the patched title to the page header', () => {
+      component.dmp = { title: '' } as any;
+      component.patchDMP({ title: 'My plan' } as any);
+      expect(formChangedServiceMock.title$.next).toHaveBeenCalledWith('My plan');
+    });
+
+    it('should clear the title on destroy', () => {
+      component.ngOnDestroy();
+      expect(formChangedServiceMock.title$.next).toHaveBeenCalledWith('');
     });
   });
 
