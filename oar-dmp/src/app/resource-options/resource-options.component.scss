@@ -25,7 +25,8 @@
 
   // Distance from the top of the window when the panel sticks: the fixed site
   // header (50px, see $header_height in app.component.scss) plus a gap.
-  // Phase 2 (sticky page header) should set --dmp-sticky-top on a parent.
+  // PageHeaderComponent sets --dmp-sticky-top to the bottom of the page header;
+  // the 62px fallback applies only when there is no page header.
   --res-top: var(--dmp-sticky-top, 62px);
 
   display: block;

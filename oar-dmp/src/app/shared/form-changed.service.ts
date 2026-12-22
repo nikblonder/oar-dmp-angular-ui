@@ -14,7 +14,7 @@ export class FormChangedService {
   /** true => save button disabled (no unsaved changes). */
   disableSaveBtn$ = new Subject<boolean>();
 
-  /** true => there are unsaved changes (button shows the "update" style). */
+  /** true => there are unsaved changes (Export is disabled). */
   hasUnsavedChanges$ = new Subject<boolean>();
 
   /** The ID of the DMP currently open in the editor; null when on /new or no record loaded. */

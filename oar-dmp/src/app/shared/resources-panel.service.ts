@@ -12,9 +12,9 @@ export const RESOURCES_DRAWER_QUERY = '(max-width: 1279.98px)';
 /**
  * Shared open/closed state of the NIST resources panel.
  *
- * The panel (ResourceOptionsComponent) and the button that opens it (today
- * in AppComponent's control bar, later in the page header from Phase 2) are
- * unrelated components, so the state lives here instead of in either one.
+ * The panel (ResourceOptionsComponent) and the button that opens it (in
+ * PageHeaderComponent) are unrelated components, so the state lives here
+ * instead of in either one.
  *
  *  - Wide screens:   the panel sits beside the form and can be collapsed to a
  *                    narrow tab (`collapsed`).

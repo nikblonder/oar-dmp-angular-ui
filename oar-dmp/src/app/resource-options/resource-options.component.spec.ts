@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { Subject } from 'rxjs';
+import { MatButtonModule } from '@angular/material/button';
 
 import { ResourceOptionsComponent, ResourceCategory } from './resource-options.component';
 import { FilterPipe } from './filter.pipe';
@@ -38,6 +39,8 @@ describe('ResourceOptionsComponent', () => {
     };
 
     await TestBed.configureTestingModule({
+      // The real button module, so the close button is a MatButton as in the app.
+      imports: [MatButtonModule],
       declarations: [ResourceOptionsComponent, FilterPipe],
       providers: [
         { provide: ResourcesService, useValue: resourcesServiceMock },
@@ -323,6 +326,20 @@ describe('ResourceOptionsComponent', () => {
       panel.openDrawer();
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
       expect(panel.drawerOpen()).toBe(false);
+    });
+
+    it('moves focus to the close button when the drawer opens', () => {
+      jest.useFakeTimers();
+      panel.isDrawerMode.set(true);
+      panel.openDrawer();
+      fixture.detectChanges();
+      TestBed.flushEffects();
+      const focusSpy = jest.spyOn(q('[aria-label="Close NIST resources"]')!, 'focus');
+
+      jest.runAllTimers();
+
+      expect(focusSpy).toHaveBeenCalled();
+      jest.useRealTimers();
     });
 
     it('ignores Escape when the drawer is closed', () => {

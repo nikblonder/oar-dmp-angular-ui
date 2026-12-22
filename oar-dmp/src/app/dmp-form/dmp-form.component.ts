@@ -395,7 +395,7 @@ export class DmpFormComponent implements OnInit, OnDestroy {
   // Subscriptions — all torn down via takeUntil(this.destroy$)
   // ==========================================================================
 
-  /** Reacts to the Save / Download buttons in the control bar. Each Download
+  /** Reacts to the Save / Download buttons in the page header. Each Download
    *  click carries its own format, so there's no separate format-selection
    *  step and no "select a format" validation branch. */
   private formButtonSubscribe(): void {
@@ -418,8 +418,8 @@ export class DmpFormComponent implements OnInit, OnDestroy {
   }
 
   /**
-   * Downloads are only reachable from an enabled control-bar button, and the
-   * app-level component disables those buttons unless the record has been
+   * Downloads are only reachable from the page header's Export menu, and
+   * PageHeaderComponent disables Export unless the record has been
    * saved at least once (id assigned) and has no unsaved edits since. That
    * moved the old alert-based validation (missing format / unsaved changes /
    * new-record no-op) upfront into the UI, so this just drives the export.

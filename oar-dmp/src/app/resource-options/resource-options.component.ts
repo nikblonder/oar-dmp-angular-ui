@@ -65,7 +65,9 @@ export class ResourceOptionsComponent implements OnInit, OnDestroy {
   private readonly filter = new FilterPipe();
 
   /** Close button in drawer mode; receives focus when the drawer opens. */
-  @ViewChild('closeBtn') closeBtn?: ElementRef<HTMLButtonElement>;
+  // `read: ElementRef` is needed: mat-icon-button is a component, so without it
+  // this would be the MatButton instance, which has no nativeElement.
+  @ViewChild('closeBtn', { read: ElementRef }) closeBtn?: ElementRef<HTMLButtonElement>;
 
   // we inject shared service ResourcesService in the constructor.
   constructor(
