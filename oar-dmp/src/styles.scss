@@ -1,5 +1,28 @@
 // OAR Design Kit tokens and base styles (DMP-redesign-plan.md, Phase 1).
+@use '@angular/material' as mat;
 @use 'styles/oar';
+
+// Angular Material theme: Blue, light mode only (decision D7). It replaces the
+// prebuilt deeppurple-amber theme. In the Material blue palette, hue 700 is
+// --oar-primary (#1976D2) and hue 800 is --oar-primary-hover (#1565C0); red 800
+// is --oar-error (#C62828). Accent is blue too, because checkboxes and radio
+// buttons use the accent color unless told otherwise.
+$dmp-blue: mat.m2-define-palette(mat.$m2-blue-palette, 700, 100, 800);
+
+$dmp-theme: mat.m2-define-light-theme((
+  color: (
+    primary: $dmp-blue,
+    accent: $dmp-blue,
+    warn: mat.m2-define-palette(mat.$m2-red-palette, 800),
+  ),
+  typography: mat.m2-define-typography-config($font-family: 'var(--oar-font)'),
+  density: 0,
+));
+
+// Include core once: it holds the overlay and ripple styles that dialogs,
+// menus, tooltips and autocomplete lists need.
+@include mat.core();
+@include mat.all-component-themes($dmp-theme);
 
 $dmp_margin_left: 12px;
 $min-browser-width: 1280px;

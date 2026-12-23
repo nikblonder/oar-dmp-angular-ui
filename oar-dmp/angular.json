@@ -45,7 +45,6 @@
                             }
                         ],
                         "styles": [
-                            "@angular/material/prebuilt-themes/deeppurple-amber.css",
                             "@fontsource/roboto/latin-300.css",
                             "@fontsource/roboto/latin-ext-300.css",
                             "@fontsource/roboto/latin-400.css",
