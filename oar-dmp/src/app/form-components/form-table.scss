@@ -10,6 +10,9 @@ $button_red: #B20000;
   line-height: 20px;
   background: #1b2f9e;
   color: #ffffff;
+  // `color` alone loses to Material's own button rule, which reads this
+  // variable (black by default).
+  --mdc-text-button-label-text-color: #ffffff;
 }
 
 .button-clear-table {
