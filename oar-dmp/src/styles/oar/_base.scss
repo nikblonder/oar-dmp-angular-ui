@@ -14,6 +14,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+// Form controls use the page font. Without this, browsers give them their own
+// smaller font (monospace in text areas). Bootstrap used to do this.
+input,
+button,
+select,
+optgroup,
+textarea {
+  font: inherit;
+}
+
 :focus-visible {
   outline: 2px solid var(--oar-primary);
   outline-offset: 2px;
