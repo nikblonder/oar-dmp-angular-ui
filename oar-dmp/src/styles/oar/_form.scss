@@ -63,3 +63,24 @@
 .oar-req {
   color: var(--oar-error);
 }
+
+// A read-only field that can't be edited any more. Add a lock icon and a hint
+// too, so that the state doesn't depend on color alone.
+.oar-field-locked {
+  --mdc-outlined-text-field-input-text-color: var(--oar-text-muted);
+  --mdc-outlined-text-field-hover-outline-color: var(--oar-border);
+  --mdc-outlined-text-field-outline-color: var(--oar-border);
+
+  .mat-mdc-text-field-wrapper {
+    background: var(--oar-bg);
+  }
+
+  .mat-mdc-text-field-wrapper,
+  input {
+    cursor: default;
+  }
+
+  .mat-mdc-form-field-icon-suffix {
+    color: var(--oar-text-muted);
+  }
+}
