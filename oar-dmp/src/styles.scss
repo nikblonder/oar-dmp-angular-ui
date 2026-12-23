@@ -1,5 +1,6 @@
-$font-stack: Helvetica, sans-serif;
-$primary-color: #333;
+// OAR Design Kit tokens and base styles (DMP-redesign-plan.md, Phase 1).
+@use 'styles/oar';
+
 $dmp_margin_left: 12px;
 $min-browser-width: 1280px;
 
@@ -7,11 +8,6 @@ $min-browser-width: 1280px;
   box-sizing: border-box;
 }
 
-
-body {
-  font: 100% $font-stack;
-  color: $primary-color;
-}
 
 .dmpSection {
   border: none;
@@ -101,7 +97,6 @@ html, body { height: 100%; }
 // --dmp-sticky-top is set by PageHeaderComponent. (scroll-padding-top on <html>
 // would also make the page jump when a page header button gets focus.)
 #dmp_panel :is(input, select, textarea, button) { scroll-margin-top: var(--dmp-sticky-top, 130px); }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
 .dmp-frm-row {
 	&:after {

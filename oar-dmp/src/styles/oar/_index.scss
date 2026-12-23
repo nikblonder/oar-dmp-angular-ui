@@ -1,0 +1,3 @@
+// Entry point: `@use 'styles/oar';` from the global stylesheet, once.
+@forward 'tokens';
+@forward 'base';

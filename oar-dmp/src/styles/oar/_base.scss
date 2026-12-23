@@ -1,0 +1,50 @@
+// Page-wide base styles of the OAR theme.
+//
+// Kept deliberately small: heading, paragraph and link resets from the kit are
+// not applied, because they would also restyle the oarng header and footer.
+
+body {
+  margin: 0;
+  background: var(--oar-bg);
+  color: var(--oar-text);
+  // Size and line height are unchanged from before the theme. The kit's 14px
+  // type scale (--oar-text-*) is applied as each section is restyled.
+  font: 400 100% / normal var(--oar-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid var(--oar-primary);
+  outline-offset: 2px;
+}
+
+// "Skip to content" link: off screen until it gets keyboard focus.
+.oar-skip-link {
+  position: absolute;
+  left: var(--oar-space-3);
+  top: -100px;
+  z-index: 10000;
+  padding: var(--oar-space-2) var(--oar-space-4);
+  border-radius: var(--oar-radius-md);
+  background: var(--oar-primary);
+  color: var(--oar-on-primary);
+  font: var(--oar-text-label);
+  text-decoration: none;
+  box-shadow: var(--oar-shadow-3);
+
+  &:focus {
+    top: var(--oar-space-3);
+    color: var(--oar-on-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
