@@ -14,6 +14,7 @@ import { DataDescriptionComponent } from './form-components/data-description/dat
 import { ResourceOptionsComponent } from './resource-options/resource-options.component';
 import { DataPreservationComponent } from './form-components/data-preservation/data-preservation.component';
 import { DmpFormComponent } from './dmp-form/dmp-form.component';
+import { SectionCardComponent } from './section-card/section-card.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { MatTableModule } from '@angular/material/table';
@@ -60,6 +61,7 @@ import { SecurityAndPrivacyComponent } from './form-components/security-and-priv
     ResourceOptionsComponent,
     DataPreservationComponent,
     DmpFormComponent,
+    SectionCardComponent,
     PageNotFoundComponent,
     PageErrorComponent,
     FilterPipe,

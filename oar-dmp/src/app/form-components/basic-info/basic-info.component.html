@@ -1,87 +1,69 @@
-<div class="dmpSection">  
-  <div class="header">
-    Basic Information
-    <span class="header-info-icon-wrap" [matTooltip]="sectionInfo" matTooltipPosition="above">
-      <mat-icon class="header-info-icon">info</mat-icon>
-    </span>
-  </div>
-  <div class="dmp-frm-container">
-    
-    <div class="dmp-frm-row">
-      <div class="col-25">
-        <label for="title">Title</label><span class="req_DMP_Field">*</span>
-      </div>
-      <div class="col-75">
-        <input type="text" id="title" [formControl]="basicInfoForm.controls['title']" placeholder="Title..." />
-      </div>
-    </div>
+<div class="oar-stack">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Title</mat-label>
+    <input matInput type="text" id="title" [formControl]="basicInfoForm.controls['title']"
+           [errorStateMatcher]="noErrorState">
+  </mat-form-field>
 
-    <div class="dmp-frm-row">
-      <div class="col-25">
-        <label for="start_date">Start Date</label>
-      </div>
-      <div class="col-75">
-        <input type="date" id="start_date" [formControl]="basicInfoForm.controls['startDate']">
-      </div>
-    </div>
+  <!-- [required]="false": only the fields that block saving are marked with * -->
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Start date</mat-label>
+    <input matInput type="date" id="start_date" [formControl]="basicInfoForm.controls['startDate']"
+           [required]="false" [errorStateMatcher]="noErrorState">
+  </mat-form-field>
 
-    <div class="dmp-frm-row">
-      <div class="col-25">
-        Make DMP Searchable
-      </div>
-      <div class="col-75" id="make_dmp_searchable">
+  <fieldset class="oar-group" id="make_dmp_searchable">
+    <legend>Make this plan searchable</legend>
+    <div class="oar-choices">
+      <label class="oar-choice" for="searchDMPY">
         <input type="radio" id="searchDMPY" name="searchDMP" value="yes" [checked]='true' [formControl]="basicInfoForm.controls['dmpSearchable']">
-        <label for="searchDMPY">Yes</label>
-
+        Yes
+      </label>
+      <label class="oar-choice" for="searchDMPN">
         <input type="radio" id="searchDMPN" name="searchDMP" value="no" [formControl]="basicInfoForm.controls['dmpSearchable']">
-        <label for="searchDMPN">No</label>
-      </div>
+        No
+      </label>
     </div>
+  </fieldset>
 
-    <div class="dmp-frm-row">
-      <div class="col-25">
-        Funding
-      </div>
-      <div class="col-75" id="funding">
-        <div>
-          <input type="radio" id="operatingUnit" name="grant_source" value="Operating Unit" 
-          [formControl]="basicInfoForm.controls['grant_source']">
-          <label for="operatingUnit">Operating Unit</label>
-        </div>
-        <div>
-          <input type="radio" id="divProjTrkNum" name="grant_source" value="Division Project Tracking Number" 
-          [formControl]="basicInfoForm.controls['grant_source']">
-          <label for="divProjTrkNum">Division Project Tracking Number</label>
-        </div>
-        <div>
-          <input type="radio" id="grantNum" name="grant_source" value="Grant Number"
-          [formControl]="basicInfoForm.controls['grant_source']">
-          <label for="grantNum">Grant Number</label>
-        </div>
-        <div>
-          <input type="radio" id="contractNum" name="grant_source" value="Contract Number"
-          [formControl]="basicInfoForm.controls['grant_source']">
-          <label for="contractNum">Contract Number</label>
-        </div>
-        <div>
-          Funding Number:&nbsp;
-          <input type="text" placeholder="Funding Number" [formControl]="basicInfoForm.controls['grant_id']" style="max-width: 200px;">
-        </div>
-
-      </div>
+  <!-- The value attributes are stored in the record: change only the visible text. -->
+  <fieldset class="oar-group" id="funding">
+    <legend>Funding source</legend>
+    <div class="oar-choices">
+      <label class="oar-choice" for="operatingUnit">
+        <input type="radio" id="operatingUnit" name="grant_source" value="Operating Unit"
+               [formControl]="basicInfoForm.controls['grant_source']">
+        Operating unit
+      </label>
+      <label class="oar-choice" for="divProjTrkNum">
+        <input type="radio" id="divProjTrkNum" name="grant_source" value="Division Project Tracking Number"
+               [formControl]="basicInfoForm.controls['grant_source']">
+        Division project tracking number
+      </label>
+      <label class="oar-choice" for="grantNum">
+        <input type="radio" id="grantNum" name="grant_source" value="Grant Number"
+               [formControl]="basicInfoForm.controls['grant_source']">
+        Grant number
+      </label>
+      <label class="oar-choice" for="contractNum">
+        <input type="radio" id="contractNum" name="grant_source" value="Contract Number"
+               [formControl]="basicInfoForm.controls['grant_source']">
+        Contract number
+      </label>
     </div>
+  </fieldset>
 
-    
-    <div class="dmp-frm-row">
-      <div class="col-25">
-        <label for="project_description">Project Description</label>
-      </div>
-      <div class="col-75">
-        <textarea id="project_description" name="projectDescription" rows="5" placeholder="Description behind the science of the project"
-        [formControl]="basicInfoForm.controls['projectDescription']"></textarea>
-      </div>
-    </div>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Funding number</mat-label>
+    <input matInput type="text" id="grant_id" [formControl]="basicInfoForm.controls['grant_id']"
+           [required]="false" [errorStateMatcher]="noErrorState">
+  </mat-form-field>
 
-  </div>  
-
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Project description</mat-label>
+    <textarea matInput id="project_description" name="projectDescription" rows="5"
+              [formControl]="basicInfoForm.controls['projectDescription']"
+              [required]="false" [errorStateMatcher]="noErrorState"></textarea>
+    <mat-hint>The science behind the project.</mat-hint>
+  </mat-form-field>
 </div>

@@ -1,20 +1,3 @@
-.dmp_header{
-  padding: {
-    top: 12px;
-    bottom: 12px;
-    right: 0px;
-    left: 0px;
-  };
-  border-radius: 8px;
-  text-align:center;
-  background: rgb(198, 213, 235);
-  color: rgb(43, 43, 43);
-  font-size:x-large;
-  font-weight:bolder;
-  // width: 600px;
-
-}
-
 #myHeader{
   position: fixed;
   // Pinned explicitly: without it the header follows the page header's top

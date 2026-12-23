@@ -119,6 +119,11 @@ html, body { height: 100%; }
 // Keeps a focused form field from hiding under the two sticky headers.
 // --dmp-sticky-top is set by PageHeaderComponent. (scroll-padding-top on <html>
 // would also make the page jump when a page header button gets focus.)
+// Sections that are not restyled yet (Phases 3 and 4) sit inside a card, which
+// replaces their own border and grey background.
+.oar-section-card .dmpSection { border: none; }
+.oar-section-card .oar-section-card__body .dmp-frm-container { background: transparent; padding: 0; }
+
 #dmp_panel :is(input, select, textarea, button) { scroll-margin-top: var(--dmp-sticky-top, 130px); }
 
 .dmp-frm-row {

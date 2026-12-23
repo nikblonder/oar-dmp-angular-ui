@@ -8,7 +8,7 @@ import { ChipsSplitterService } from 'src/app/shared/chips-splitter.service';
 @Component({
   selector: 'app-keywords',
   templateUrl: './keywords.component.html',
-  styleUrls: ['./keywords.component.scss', '../form-layout.scss', '../form-table.scss'],
+  styleUrls: ['./keywords.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class KeywordsComponent {

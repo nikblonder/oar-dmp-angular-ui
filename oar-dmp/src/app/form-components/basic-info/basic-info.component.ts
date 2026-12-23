@@ -1,5 +1,6 @@
 import { Component, Input, Output } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
+import { ErrorStateMatcher } from '@angular/material/core';
 
 import { defer, map, of, startWith } from 'rxjs';
 import { DMP_Meta } from '../../types/DMP.types';
@@ -7,7 +8,7 @@ import { DMP_Meta } from '../../types/DMP.types';
 @Component({
   selector: 'app-basic-info',
   templateUrl: './basic-info.component.html',
-  styleUrls: ['./basic-info.component.scss', '../form-layout.scss', '../form-table.scss']
+  styleUrls: ['./basic-info.component.scss']
 })
 export class BasicInfoComponent {
 
@@ -15,6 +16,9 @@ export class BasicInfoComponent {
   sectionInfo: string =
     "Enter the core identifying details for this DMP: project title, start date, " +
     "whether it should be searchable, funding source, and a description of the project.";
+
+  /** Outlined fields would turn red when left empty; save rules are unchanged. */
+  readonly noErrorState: ErrorStateMatcher = { isErrorState: () => false };
 
   // The typed FormBuilder infers each control's type from its initial value, so
   // basicInfoForm.controls['title'] is FormControl<string | null> — which the

@@ -1,34 +1,26 @@
-<div class="dmpSection">
-  <div class="header">
-    Security and Privacy
-    <span class="header-info-icon-wrap" [matTooltip]="sectionInfo" matTooltipPosition="above">
-      <mat-icon class="header-info-icon">info</mat-icon>
-    </span>
-  </div>
-  <div class="dmp-frm-container">
-    <div>
-      Select Data Sensitivity Level(s):<br>
-      <ng-container *ngFor="let level of sensitivityLevels">
-        <input
-          type="checkbox"
-          [id]="'dataSensitivity' + level"
-          [checked]="isSensitivitySelected(level)"
-          (change)="toggleSensitivity(level, isChecked($event))"
-        >&nbsp;<label [for]="'dataSensitivity' + level"> {{ level }} </label>
-      </ng-container>
-      <br>
-      <div *ngIf="showCUI_chk">
-        Controlled Unclassified Information (CUI):<br>
-        <ng-container *ngFor="let type of cuiTypes">
-          <input
-            type="checkbox"
-            [id]="'cui' + type"
-            [checked]="isCuiSelected(type)"
-            (change)="toggleCui(type, isChecked($event))"
-          >&nbsp;<label [for]="'cui' + type"> {{ type }} </label>
-        </ng-container>
-        <br>
-      </div>
+<div class="oar-stack">
+  <fieldset class="oar-group">
+    <legend>Data sensitivity</legend>
+    <p class="oar-hint">Select every level that applies.</p>
+    <div class="oar-choices">
+      <label class="oar-choice" *ngFor="let level of sensitivityLevels" [for]="'dataSensitivity' + level">
+        <input type="checkbox" [id]="'dataSensitivity' + level"
+               [checked]="isSensitivitySelected(level)"
+               (change)="toggleSensitivity(level, isChecked($event))">
+        {{ level }}
+      </label>
     </div>
-  </div>
+  </fieldset>
+
+  <fieldset class="oar-group" *ngIf="showCUI_chk">
+    <legend>Controlled unclassified information (CUI)</legend>
+    <div class="oar-choices">
+      <label class="oar-choice" *ngFor="let type of cuiTypes" [for]="'cui' + type">
+        <input type="checkbox" [id]="'cui' + type"
+               [checked]="isCuiSelected(type)"
+               (change)="toggleCui(type, isChecked($event))">
+        {{ type }}
+      </label>
+    </div>
+  </fieldset>
 </div>

@@ -1,95 +1,108 @@
 
 <form *ngIf="initialDMP" [formGroup]="dmpFormGrp" (ngSubmit)="onSubmit()"  method="post">
-  
 
-  <div class="dmpSection" style="padding-left: 12px;">
-    <p><span class="req_DMP_Field" >*</span> Required fields to save/create a DMP record</p>
-    <table>
-      <tr>
-        <td>
-          <label for="name">DMP Short Name:</label><span class="req_DMP_Field">*</span>
-          <span class="inline-info-icon-wrap" matTooltip="A short, memorable identifier for this DMP record. It must be unique — no two DMP records can share the same short name." matTooltipPosition="above">
-            <mat-icon class="header-inline-info-icon">info</mat-icon>
-          </span>
-        </td>
-        <td><div [ngClass]="nameClass"><input id="name" type="text" [formControl]="name" [readOnly]="nameDisabled" (change)="enableSaveButton()"></div></td>
-      </tr>
-    </table>
-    
-    
-  </div>
-  
-  <!-- And in our template we can render all child components and register the formReady event. -->
-  <!-- BASIC INFO -->
-  <div id="basic_info_section">
-    <app-basic-info 
-      [initialDMP_Meta] ="initialDMP" 
-      (formReady)="addChildForm('basicInfo', $event)"
-      (valueChange)="patchDMP($event)"
-    ></app-basic-info>
-  </div>
+  <!-- Section cards (DMP-redesign-plan.md, Phase 3). Data description sits just
+       before Preservation and access, on purpose unlike the wireframe. -->
+  <app-section-card id="s1" number="1" heading="Overview"
+    description="What the project is, who funds it, and how others can find this plan.">
+    <div class="oar-stack">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Short name</mat-label>
+        <input matInput id="name" type="text" [formControl]="name" [readonly]="nameDisabled"
+               [required]="true" [errorStateMatcher]="noErrorState" (change)="enableSaveButton()">
+        <mat-hint>A short, unique name that identifies the plan. It can't be changed later.</mat-hint>
+      </mat-form-field>
 
-  <!-- PERSONNEL -->
-  <div id="personnel_section">
-    <app-personnel
-      [initialDMP_Meta] ="initialDMP" 
-      (formReady)="addChildForm('personnel', $event)"
-      (valueChange)="patchDMP($event)"
-    ></app-personnel>
-  </div>
+      <!-- And in our template we can render all child components and register the formReady event. -->
+      <!-- BASIC INFO -->
+      <div id="basic_info_section">
+        <app-basic-info
+          [initialDMP_Meta]="initialDMP"
+          (formReady)="addChildForm('basicInfo', $event)"
+          (valueChange)="patchDMP($event)"
+        ></app-basic-info>
+      </div>
 
-  <!-- KEYWORDS -->
-  <div id="keywords_section">
-    <app-keywords
-      [initialDMP_Meta] ="initialDMP" 
-      (formReady)="addChildForm('keyWordsAndPhrases', $event)"
-      (valueChange)="patchDMP($event)"
-    ></app-keywords>
-  </div>
+      <!-- KEYWORDS -->
+      <div id="keywords_section">
+        <app-keywords
+          [initialDMP_Meta]="initialDMP"
+          (formReady)="addChildForm('keyWordsAndPhrases', $event)"
+          (valueChange)="patchDMP($event)"
+        ></app-keywords>
+      </div>
+    </div>
+  </app-section-card>
 
-  <!-- TECHNICAL REQUIREMENTS -->
-  <div id="technical_requirements_section">
-    <app-technical-requirements
-      [initialDMP_Meta] ="initialDMP"
-      (formReady)="addChildForm('technicalRequirements', $event)"
-      (valueChange)="patchDMP($event)"
-    ></app-technical-requirements>
-  </div>
+  <app-section-card id="s2" number="2" heading="People and organizations"
+    description="Contributors to the project and the NIST organizations responsible for this plan.">
+    <!-- PERSONNEL -->
+    <div id="personnel_section">
+      <app-personnel
+        [initialDMP_Meta]="initialDMP"
+        (formReady)="addChildForm('personnel', $event)"
+        (valueChange)="patchDMP($event)"
+      ></app-personnel>
+    </div>
+  </app-section-card>
 
-  <!-- ETHICAL ISSUES -->
-  <div id="ethical_issues_section">
-    <app-ethical-issues
-      [initialDMP_Meta] ="initialDMP" 
-      (formReady)="addChildForm('ethicalIssues', $event)"
-      (valueChange)="patchDMP($event)"
-    ></app-ethical-issues>
-  </div>
+  <app-section-card id="s3" number="3" heading="Technical requirements"
+    description="Expected data volume, software development, equipment and instruments.">
+    <!-- TECHNICAL REQUIREMENTS -->
+    <div id="technical_requirements_section">
+      <app-technical-requirements
+        [initialDMP_Meta]="initialDMP"
+        (formReady)="addChildForm('technicalRequirements', $event)"
+        (valueChange)="patchDMP($event)"
+      ></app-technical-requirements>
+    </div>
+  </app-section-card>
 
-  <!-- SECURITY AND PRIVACE -->
-  <div id="security_and_privacy_section">
-    <app-security-and-privacy
-      [initialDMP_Meta] ="initialDMP" 
-      (formReady)="addChildForm('securityAndPrivacy', $event)"
-      (valueChange)="patchDMP($event)"
-    ></app-security-and-privacy>
-  </div>
+  <app-section-card id="s4" number="4" heading="Ethics"
+    description="Human subjects research and other ethical considerations.">
+    <!-- ETHICAL ISSUES -->
+    <div id="ethical_issues_section">
+      <app-ethical-issues
+        [initialDMP_Meta]="initialDMP"
+        (formReady)="addChildForm('ethicalIssues', $event)"
+        (valueChange)="patchDMP($event)"
+      ></app-ethical-issues>
+    </div>
+  </app-section-card>
 
-  <!-- DATA DESCRIPTION -->
-  <div id="data_description_section">
-    <app-data-description
-      [initialDMP_Meta] ="initialDMP"   
-      (formReady)="addChildForm('dataDescription', $event)"
-      (valueChange)="patchDMP($event)"
-    ></app-data-description>
-  </div>
+  <app-section-card id="s5" number="5" heading="Security and privacy"
+    description="How sensitive the data is, and whether it includes controlled unclassified information.">
+    <!-- SECURITY AND PRIVACE -->
+    <div id="security_and_privacy_section">
+      <app-security-and-privacy
+        [initialDMP_Meta]="initialDMP"
+        (formReady)="addChildForm('securityAndPrivacy', $event)"
+        (valueChange)="patchDMP($event)"
+      ></app-security-and-privacy>
+    </div>
+  </app-section-card>
 
-  <!-- DATA PRESERVATION -->
-  <div id="data_preservation_section">
-    <app-data-preservation
-      [initialDMP_Meta] ="initialDMP"
-      (formReady)="addChildForm('dataPreservation', $event)"
-      (valueChange)="patchDMP($event)"
-    ></app-data-preservation>
-  </div>
-  
+  <app-section-card id="s6" number="6" heading="Data description"
+    description="The data the project will generate. The categories you pick set the storage recommendations.">
+    <!-- DATA DESCRIPTION -->
+    <div id="data_description_section">
+      <app-data-description
+        [initialDMP_Meta]="initialDMP"
+        (formReady)="addChildForm('dataDescription', $event)"
+        (valueChange)="patchDMP($event)"
+      ></app-data-description>
+    </div>
+  </app-section-card>
+
+  <app-section-card id="s7" number="7" heading="Preservation and access"
+    description="How the data will be kept, and how people outside the project will find and obtain it.">
+    <!-- DATA PRESERVATION -->
+    <div id="data_preservation_section">
+      <app-data-preservation
+        [initialDMP_Meta]="initialDMP"
+        (formReady)="addChildForm('dataPreservation', $event)"
+        (valueChange)="patchDMP($event)"
+      ></app-data-preservation>
+    </div>
+  </app-section-card>
 </form>

@@ -1,0 +1,65 @@
+// Form layout: stacked fields, groups of radios or checkboxes, hints and the
+// tinted panel for follow-up questions.
+
+.oar-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--oar-field-gap);
+}
+
+.oar-stack mat-form-field {
+  width: 100%;
+}
+
+.oar-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+
+  legend {
+    margin-bottom: var(--oar-space-2);
+    padding: 0;
+    color: var(--oar-text);
+    font: var(--oar-text-label);
+  }
+}
+
+.oar-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--oar-space-2) var(--oar-space-5);
+  font: var(--oar-text-body);
+}
+
+.oar-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--oar-space-2);
+  cursor: pointer;
+
+  input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--oar-primary);
+  }
+}
+
+.oar-hint {
+  margin: 0 0 var(--oar-space-2);
+  color: var(--oar-text-muted);
+  font: var(--oar-text-caption);
+}
+
+.oar-panel {
+  padding: var(--oar-space-4);
+  border-radius: var(--oar-radius-md);
+  background: var(--oar-surface-subtle);
+  border: 1px solid var(--oar-divider);
+}
+
+// Marks a field that blocks saving.
+.oar-req {
+  color: var(--oar-error);
+}

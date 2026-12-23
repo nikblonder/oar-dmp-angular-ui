@@ -16,6 +16,7 @@ import { FormChangedService } from '../shared/form-changed.service';
 import { UpdateNistContributorService } from '../shared/update-nist-contributor.service';
 import { DmpExportService } from '../shared/dmp-export.service';
 import { UntypedFormControl } from '@angular/forms';
+import { ErrorStateMatcher } from '@angular/material/core';
 import { UpdateIndicator } from '../types/update-indicator.type';
 
 import { takeUntil, filter, debounceTime } from 'rxjs/operators';
@@ -102,6 +103,8 @@ export class DmpFormComponent implements OnInit, OnDestroy {
   });
 
   name = new UntypedFormControl('');
+  /** Outlined fields would turn red when left empty; save rules are unchanged. */
+  readonly noErrorState: ErrorStateMatcher = { isErrorState: () => false };
   nameDisabled = false;
   nameClass:string = "mnemonicNameNew";
 
@@ -495,7 +498,7 @@ export class DmpFormComponent implements OnInit, OnDestroy {
 
     // Title (Basic Info section) is required to save/create a DMP record.
     if (!this.dmp.title || this.dmp.title.trim() === '') {
-      alert("Cannot save DMP. Title field in Basic Information section is empty.");
+      alert("Cannot save DMP. Title field in the Overview section is empty.");
       return;
     }
 

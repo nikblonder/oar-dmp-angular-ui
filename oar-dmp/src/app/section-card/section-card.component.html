@@ -1,0 +1,10 @@
+<section class="oar-section-card" [attr.aria-label]="heading">
+  <div class="oar-section-card__head">
+    <span class="oar-section-card__num" aria-hidden="true">{{ number }}</span>
+    <h2 class="oar-section-card__title">{{ heading }}</h2>
+  </div>
+  <p class="oar-section-card__desc">{{ description }}</p>
+  <div class="oar-section-card__body">
+    <ng-content></ng-content>
+  </div>
+</section>

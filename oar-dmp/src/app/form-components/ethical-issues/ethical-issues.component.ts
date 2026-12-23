@@ -7,7 +7,7 @@ import { DMP_Meta } from '../../types/DMP.types';
 @Component({
   selector: 'app-ethical-issues',
   templateUrl: './ethical-issues.component.html',
-  styleUrls: ['./ethical-issues.component.scss', '../form-layout.scss']
+  styleUrls: ['./ethical-issues.component.scss']
 })
 export class EthicalIssuesComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();

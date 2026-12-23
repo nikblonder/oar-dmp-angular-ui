@@ -1,0 +1,48 @@
+// Numbered section card.
+
+.oar-section-card {
+  padding: var(--oar-space-5);
+  margin-bottom: var(--oar-space-4);
+  background: var(--oar-surface);
+  border: 1px solid var(--oar-border);
+  border-radius: var(--oar-radius-lg);
+  box-shadow: var(--oar-shadow-1);
+}
+
+// A link or a jump to a card stops below the sticky headers.
+:has(> .oar-section-card) {
+  display: block;
+  scroll-margin-top: var(--dmp-sticky-top, 130px);
+}
+
+.oar-section-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--oar-space-3);
+}
+
+.oar-section-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--oar-primary);
+  color: var(--oar-on-primary);
+  font: var(--oar-text-label);
+}
+
+.oar-section-card .oar-section-card__title {
+  margin: 0;
+  color: var(--oar-brand-ink);
+  font: var(--oar-text-section);
+  letter-spacing: normal;
+}
+
+.oar-section-card .oar-section-card__desc {
+  margin: var(--oar-space-2) 0 var(--oar-space-5);
+  color: var(--oar-text-muted);
+  font: var(--oar-text-body);
+}

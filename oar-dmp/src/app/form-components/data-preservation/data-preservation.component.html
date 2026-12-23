@@ -1,58 +1,38 @@
-<div class="dmpSection">
-  <div class="header">
-    Data Preservation and Accessibility
-    <span class="header-info-icon-wrap" [matTooltip]="sectionInfo" matTooltipPosition="above">
-      <mat-icon class="header-info-icon">info</mat-icon>
-    </span>
-  </div>
-  <div class="dmp-frm-container">
-    <p><span class="dmp-frm-label">Preservation Description</span></p>
-    <textarea 
-      name="dmpDescription" 
-      cols="80" 
-      rows="7" 
-      placeholder="Provide a description of the storage backup method to be used or how data will be preserved in the long-term."
-      [formControl]="preservationForm.controls['preservationDescription']"
-      ></textarea>
+<div class="oar-stack">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Preservation description</mat-label>
+    <textarea matInput name="dmpDescription" rows="7"
+              [formControl]="preservationForm.controls['preservationDescription']"></textarea>
+    <mat-hint>How the data will be backed up, and how it will be preserved over the long term.</mat-hint>
+  </mat-form-field>
 
-    <p><span class="dmp-frm-label">Describe your plans for making the<br>data discoverable (findable) and accessible</span></p>
-    <textarea 
-      name="dmpDiscoverability" 
-      cols="80" 
-      rows="7" 
-      placeholder="Describe what steps will be taken to ensure that potential customers who do not already know the data will be able to find them (discoverability) and then obtain them for use (accessibility)."
-      [formControl]="preservationForm.controls['dataAccess']"
-      ></textarea>
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Making the data findable and accessible</mat-label>
+    <textarea matInput name="dmpDiscoverability" rows="7"
+              [formControl]="preservationForm.controls['dataAccess']"></textarea>
+    <mat-hint>How people who don't already know about the data will find it, and then obtain it for use.</mat-hint>
+  </mat-form-field>
 
-    <div class="sub-category">Provide the file path(s) / URL(s) for where you will be saving your data (if known)</div>
-    <!-- <p class="instruction">Copy/Paste or manually type in path(s) / URL(s) as comma separated values: <i>Hint: a, b, c</i></p> -->
-    <div class="p-fluid">
-      
-      <!-- <p-chips [formControl]="preservationForm.controls['pathsURLs']" [separator]="separatorExp" placeholder="Hint: a, b, c"  ></p-chips> -->
-       <mat-form-field class="example-form-field">
-          <mat-label>Click here to add file path(s) / URL(s)</mat-label>
-          <mat-chip-grid #reactiveChipGrid aria-label="Enter reactive form keywords" [formControl]="preservationForm.controls['pathsURLs']">
-          @for (keyword of reactivePathsURLs(); track keyword) {
-            <mat-chip-row (removed)="removeReactivePathsURLs(keyword)">
-              {{keyword}}
-            <button matChipRemove [attr.aria-label]="'remove reactive form' + keyword">
-              <mat-icon>cancel</mat-icon>
-            </button>
-            </mat-chip-row>
-          }
-          </mat-chip-grid>
-          <input
-            #pathInput
-            placeholder="Copy/Paste or manually type in path(s) / URL(s) as comma or semicolon separated values e.g. a, b; c"
-            [matChipInputFor]="reactiveChipGrid"
-            (matChipInputTokenEnd)="addReactivePathsURLs($event)"
-            (blur)="onBlur($event)"
-            (input)="onInputChange(pathInput.value)"
-          />
-        </mat-form-field>
-    </div>
-    <p *ngIf="errorMessage" class="error-msg">{{ errorMessage }}</p>
-
-  </div>
-  
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>File paths or URLs</mat-label>
+    <mat-chip-grid #reactiveChipGrid aria-label="File paths or URLs" [formControl]="preservationForm.controls['pathsURLs']">
+      @for (keyword of reactivePathsURLs(); track keyword) {
+        <mat-chip-row (removed)="removeReactivePathsURLs(keyword)">
+          {{keyword}}
+          <button matChipRemove [attr.aria-label]="'remove reactive form' + keyword">
+            <mat-icon>cancel</mat-icon>
+          </button>
+        </mat-chip-row>
+      }
+    </mat-chip-grid>
+    <input
+      #pathInput
+      [matChipInputFor]="reactiveChipGrid"
+      (matChipInputTokenEnd)="addReactivePathsURLs($event)"
+      (blur)="onBlur($event)"
+      (input)="onInputChange(pathInput.value)"
+    />
+    <mat-hint>Where the data will be saved, if known. Separate entries with commas or semicolons.</mat-hint>
+  </mat-form-field>
+  <p *ngIf="errorMessage" class="error-msg">{{ errorMessage }}</p>
 </div>

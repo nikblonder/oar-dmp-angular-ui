@@ -1,5 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { FormBuilder } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { firstValueFrom, take, toArray } from 'rxjs';
 
 import { BasicInfoComponent } from './basic-info.component';
@@ -20,6 +23,7 @@ describe('BasicInfoComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [BasicInfoComponent],
+      imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, NoopAnimationsModule],
       providers: [FormBuilder]
     }).compileComponents();
   });

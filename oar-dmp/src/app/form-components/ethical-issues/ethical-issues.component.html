@@ -1,56 +1,39 @@
-<div class="dmpSection">
-  <div class="header">
-    Ethical Concerns
-    <span class="header-info-icon-wrap" [matTooltip]="sectionInfo" matTooltipPosition="above">
-      <mat-icon class="header-info-icon">info</mat-icon>
-    </span>
-  </div>
-  <div class="dmp-frm-container"> 
-    <div class="dmp-frm-row">
-      <div class="col-25">
-        <label for="IRB_Number">IRB Number</label><span class="span_info">(study number)</span>
-        <span class="inline-info-icon-wrap" matTooltip="Issued to researchers approved to conduct human or biological subject research, as proof of that approval." matTooltipPosition="above">
-          <mat-icon class="header-inline-info-icon">info</mat-icon>
-        </span>
-      </div>
-      <div class="col-75">
-        <input type="text" id="IRB_Number" [formControl]="ethicalIssuesForm.controls['IRBNumber']" placeholder="IRB Number..." />
-      </div>
-    </div>
-    <div class="dmp-frm-label">Are there any ethical issues related to the data that this DMP describes?</div>
-    <div>
-      <input type="radio" id="ethicalIssuesY" name="ethicalIssues" value="yes"
-      [formControl]="ethicalIssuesForm.controls['ethicalIssue']"
-      >
-      <label for="ethicalIssuesY">Yes</label>
+<div class="oar-stack">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>IRB number</mat-label>
+    <input matInput type="text" id="IRB_Number" [formControl]="ethicalIssuesForm.controls['IRBNumber']">
+    <mat-hint>The study number, if the project has one. It is issued to researchers approved to conduct human or biological subject research.</mat-hint>
+  </mat-form-field>
 
-      <input type="radio" id="ethicalIssuesN" name="ethicalIssues" value="no"
-      [formControl]="ethicalIssuesForm.controls['ethicalIssue']"
-      >
-      <label for="ethicalIssuesN">No</label>
-      <div *ngIf="selEthicalIssues('yes')">
-        <br>
-        <div>Describe any ethical issues raised in this project (human subjects etc)</div>
-        <div>
-          <textarea id="ethicalIssueDescription" rows="6" cols="60"
-          [formControl]="ethicalIssuesForm.controls['ethicalIssueDescription']"
-          ></textarea>
-        </div>
-        <br>
-        <div>Ethical issues report</div>
-        <div>
-          <textarea 
-            id="ethicalIssuesReport" 
-            name="ethicalIssuesReport" 
-            rows="6" 
-            cols="60" 
-            placeholder="indicate where a protocol from a meeting with an ethical commitee can be found"
-            [formControl]="ethicalIssuesForm.controls['ethicalReport']"
-          ></textarea>
-        </div>
-      </div>
+  <fieldset class="oar-group">
+    <legend>Are there any ethical issues related to the data that this plan describes?</legend>
+    <div class="oar-choices">
+      <label class="oar-choice" for="ethicalIssuesY">
+        <input type="radio" id="ethicalIssuesY" name="ethicalIssues" value="yes"
+               [formControl]="ethicalIssuesForm.controls['ethicalIssue']">
+        Yes
+      </label>
+      <label class="oar-choice" for="ethicalIssuesN">
+        <input type="radio" id="ethicalIssuesN" name="ethicalIssues" value="no"
+               [formControl]="ethicalIssuesForm.controls['ethicalIssue']">
+        No
+      </label>
     </div>
-    <br>
-    
-  </div> 
+  </fieldset>
+
+  <div class="oar-panel oar-stack" *ngIf="selEthicalIssues('yes')">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Ethical issues</mat-label>
+      <textarea matInput id="ethicalIssueDescription" rows="6"
+                [formControl]="ethicalIssuesForm.controls['ethicalIssueDescription']"></textarea>
+      <mat-hint>Describe the ethical issues the project raises, such as research with human subjects.</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Ethical issues report</mat-label>
+      <textarea matInput id="ethicalIssuesReport" name="ethicalIssuesReport" rows="6"
+                [formControl]="ethicalIssuesForm.controls['ethicalReport']"></textarea>
+      <mat-hint>Where the protocol from a meeting with an ethics committee can be found.</mat-hint>
+    </mat-form-field>
+  </div>
 </div>
