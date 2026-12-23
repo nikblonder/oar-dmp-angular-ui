@@ -26,6 +26,7 @@ $button_red: #B20000;
   background: #e9e8e8;
   color: $button_red;
   border: 1px solid $button_red;
+  --mdc-text-button-label-text-color: #{$button_red};
 }
 
 .button-remove {
