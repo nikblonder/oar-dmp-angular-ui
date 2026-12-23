@@ -7,24 +7,19 @@
     <app-page-header></app-page-header>
 
     <!--
-      res-collapsed: the NIST resources panel is folded to a tab (wide screens
-      only), so the form column takes the freed width. See app.component.scss.
+      Editor grid: the form, with the NIST resources panel beside it from 1280px
+      up. res-collapsed: the panel is folded to a tab (wide screens only), so the
+      form column takes the freed width. See app.component.scss.
     -->
-    <div class="dmp-frm-row"
+    <div class="editor-grid"
          [class.res-collapsed]="resourcesPanel.collapsed() && !resourcesPanel.isDrawerMode()">
-        <div class="dmp-col-7">
+        <main class="editor-grid__main" id="dmp_panel">
+            <div class="dmp_header" >Data Management Plan</div>
 
-
-            <div id="dmp_panel">
-                <div class="dmp_header" >Data Management Plan</div>
-
-                <router-outlet></router-outlet>
-            </div>
-        </div>
-        <div class="dmp-col-5">
-
+            <router-outlet></router-outlet>
+        </main>
+        <div class="editor-grid__aside">
             <app-resource-options></app-resource-options>
-
         </div>
     </div>
 </div>

@@ -4,8 +4,8 @@ import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 /**
  * Below this width the NIST resources panel is a drawer from the right
  * instead of a column beside the form (DMP-redesign-plan.md, Phase 5).
- * Matches the wireframe's 1280px breakpoint and $min-browser-width in
- * styles.scss, where the dmp-col-* columns stop stacking.
+ * Matches the wireframe's 1280px breakpoint and the editor grid in
+ * app.component.scss, which drops to one column there.
  */
 export const RESOURCES_DRAWER_QUERY = '(max-width: 1279.98px)';
 

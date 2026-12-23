@@ -28,7 +28,7 @@ export class AppComponent implements OnInit, OnDestroy {
     public authService: AuthenticationService,
     private sdsvc: StaffDirectoryService,
     // Open/closed state of the NIST resources panel, shared with
-    // ResourceOptionsComponent. Used by the row layout when the panel is collapsed to a tab.
+    // ResourceOptionsComponent. Used by the editor grid when the panel is collapsed to a tab.
     public resourcesPanel: ResourcesPanelService
   ) { }
 

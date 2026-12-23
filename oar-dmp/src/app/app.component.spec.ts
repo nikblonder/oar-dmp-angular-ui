@@ -166,18 +166,18 @@ describe('AppComponent', () => {
       panel = TestBed.inject(ResourcesPanelService);
     });
 
-    it('marks the row as collapsed only on wide screens', () => {
+    it('marks the grid as collapsed only on wide screens', () => {
       fixture.detectChanges();
-      const row: HTMLElement = fixture.nativeElement.querySelector('.dmp-frm-row');
+      const grid: HTMLElement = fixture.nativeElement.querySelector('.editor-grid');
 
       panel.isDrawerMode.set(false);
       panel.collapse();
       fixture.detectChanges();
-      expect(row.classList).toContain('res-collapsed');
+      expect(grid.classList).toContain('res-collapsed');
 
       panel.isDrawerMode.set(true);
       fixture.detectChanges();
-      expect(row.classList).not.toContain('res-collapsed');
+      expect(grid.classList).not.toContain('res-collapsed');
 
       panel.expand();
     });

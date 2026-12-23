@@ -23,38 +23,41 @@
   z-index: 100;
   width: 100%;
 }
-#dmp_panel{
-  position: relative;
-  left: 1em;
-  padding-top: 12px;
-  padding-bottom: 20px;
-
+// ==========================================================================
+// Editor grid (DMP-redesign-plan.md, tasks 2.3 and 2.4)
+// ==========================================================================
+// The form in the middle and the NIST resources panel on the right. The left
+// column for the section nav is added with the nav itself (Phase 6), so that
+// the form does not sit beside an empty column until then.
+//
+// Below 1280px there is one column: the resources panel is a drawer there and
+// takes no room. Keep the width in step with RESOURCES_DRAWER_QUERY in
+// resources-panel.service.ts.
+.editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--oar-space-4);
+  padding: var(--oar-space-3) var(--oar-gutter) var(--oar-space-5);
 }
 
-// ==========================================================================
-// NIST resources panel layout (DMP-redesign-plan.md, Phase 5)
-// ==========================================================================
-// Phase 2 replaces this float/column layout with the editor grid; until
-// then these rules adapt the existing dmp-col-7 / dmp-col-5 row.
-
-// Flex instead of floats (floats are ignored on flex items) so the right
-// column stretches to the full height of the form column. That lets
-// ResourceOptionsComponent stick with position: sticky while the form
-// scrolls, instead of the old position: fixed (div.sticky in styles.scss),
-// which could overlap the footer. The dmp-col-* widths still apply, and
-// below 1280px both columns are 100% wide, so flex-wrap stacks them.
-.dmp-frm-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
+// Lets wide tables scroll inside the column instead of widening the grid.
+.editor-grid__main {
+  min-width: 0;
 }
 
-// Panel collapsed to a tab: the resources column shrinks to the tab's width
-// and the form column takes the rest. Wide screens only; below 1280px the
-// panel is a drawer and takes no room in the row.
+// The cell stretches to the height of the form (the grid default), which lets
+// ResourceOptionsComponent stick with position: sticky while the form scrolls.
+.editor-grid__aside {
+  min-width: 0;
+}
+
 @media only screen and (min-width: 1280px) {
-  .dmp-frm-row.res-collapsed {
-    > .dmp-col-7 { width: calc(100% - 80px); }
-    > .dmp-col-5 { width: 80px; }
+  .editor-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 25%);
+
+    // Panel collapsed to a tab: the column shrinks to the tab's width.
+    &.res-collapsed {
+      grid-template-columns: minmax(0, 1fr) 70px;
+    }
   }
 }
